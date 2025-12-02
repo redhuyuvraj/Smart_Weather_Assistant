@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Weather Lifestyle Assistant</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-100">
+    <div class="max-w-3xl mx-auto py-10">
+      <h1 class="text-3xl font-bold mb-6 text-center">Smart Weather Lifestyle Assistant</h1>
+
+      <form method="post" action="/get-advice" class="bg-white p-6 rounded shadow space-y-4">
+        <div>
+          <label class="block font-semibold">Location (City)</label>
+          <input name="location" class="w-full border px-3 py-2 rounded" required />
+        </div>
+
+        <div>
+          <label class="block font-semibold">Your plan</label>
+          <input name="plan" placeholder="e.g., Dinner outside tonight" class="w-full border px-3 py-2 rounded" required />
+        </div>
+
+        <div>
+          <label class="block font-semibold">Your mood (optional)</label>
+          <input name="mood" placeholder="e.g., tired, excited" class="w-full border px-3 py-2 rounded" />
+        </div>
+
+        <div>
+          <label class="block font-semibold">Health condition (optional)</label>
+          <input name="health_condition" placeholder="e.g., asthma, migraine" class="w-full border px-3 py-2 rounded" />
+        </div>
+
+        <button class="bg-blue-600 text-white px-4 py-2 rounded">Get Advice</button>
+      </form>
+
+      {% if result %}
+      <div class="mt-8 grid md:grid-cols-2 gap-4">
+        <div class="bg-white p-4 rounded shadow">
+          <h2 class="font-bold mb-2">Weather</h2>
+          <p>City: {{ result.weather.city }}</p>
+          <p>Temperature: {{ result.weather.temp }} °C</p>
+          <p>Humidity: {{ result.weather.humidity }} %</p>
+          <p>Condition: {{ result.weather.weather }}</p>
+        </div>
+
+        <div class="bg-white p-4 rounded shadow">
+          <h2 class="font-bold mb-2">Lifestyle Advice</h2>
+          <p>{{ result.lifestyle }}</p>
+        </div>
+
+        <div class="bg-white p-4 rounded shadow">
+          <h2 class="font-bold mb-2">Health Advice</h2>
+          <p>{{ result.health }}</p>
+        </div>
+
+        <div class="bg-white p-4 rounded shadow">
+          <h2 class="font-bold mb-2">Mood & Activity</h2>
+          <p>{{ result.mood }}</p>
+        </div>
+
+        <div class="bg-white p-4 rounded shadow md:col-span-2">
+          <h2 class="font-bold mb-2">Planner Advice</h2>
+          <p>{{ result.planner }}</p>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+  </html>
